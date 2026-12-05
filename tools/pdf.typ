@@ -24,5 +24,5 @@
 })
 #show figure.where(kind: table): set block(breakable: true)
 // Extra space sets tables apart from the surrounding paragraphs.
-#show figure.where(kind: table): keep.with(spacing: 2em)
+#show figure.where(kind: table): keep.with(spacing: 2.5em)
 #show raw.where(block: true): it => keep(block(width: 100%, inset: 6pt, fill: luma(245), it))
