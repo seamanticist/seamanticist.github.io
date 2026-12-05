@@ -2,6 +2,8 @@ baseURL: https://seamanticist.github.io/
 locale: en
 title: seamanticist
 enableRobotsTXT: true
+# Bare dates like 2026-12-06 mean midnight here, not UTC, so today's paper is not "future" on the UTC CI runner.
+timeZone: Pacific/Auckland
 
 # Route every .md through Pandoc so the web page and the PDF share one renderer.
 mediaTypes:
