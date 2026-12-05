@@ -18,11 +18,11 @@
 #show table.cell.where(y: 0): set text(weight: "bold")
 
 // Keep tables and code on one page, unless taller than a page, where keeping would overflow it.
-#let keep(it, spacing: auto) = layout(size => {
+#let keep(it, spacing: auto) = block(above: spacing, below: spacing, layout(size => {
   let h = measure(block(width: size.width, it)).height
-  block(breakable: h > size.height, width: 100%, above: spacing, below: spacing, it)
-})
+  block(breakable: h > size.height, width: 100%, it)
+}))
 #show figure.where(kind: table): set block(breakable: true)
 // Extra space sets tables apart from the surrounding paragraphs.
-#show figure.where(kind: table): keep.with(spacing: 2.5em)
+#show figure.where(kind: table): keep.with(spacing: 5em)
 #show raw.where(block: true): it => keep(block(width: 100%, inset: 6pt, fill: luma(245), it))
