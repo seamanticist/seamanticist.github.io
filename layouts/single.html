@@ -1,0 +1,26 @@
+{{ define "main" }}
+<article class="paper">
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      {{ or .Params.author site.Params.author }}
+      {{ with .Date }}&middot; <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 January 2006" }}</time>{{ end }}
+      {{- $slug := .File.ContentBaseName }}
+      {{- $pdf := printf "papers/%s/%s.pdf" $slug $slug }}
+      {{- if os.FileExists (path.Join ".pdf" $pdf) }}
+      &middot; <a href="{{ $pdf | relURL }}">PDF</a>
+      {{- end }}
+    </p>
+    {{ with .Params.abstract }}
+    <section class="abstract">
+      <h2>Abstract</h2>
+      {{ $.RenderString (dict "display" "block") . }}
+    </section>
+    {{ end }}
+  </header>
+  {{ .Content }}
+  {{ with .GetTerms "tags" }}
+  <p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> {{ end }}</p>
+  {{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,9 @@
+<ul class="papers">
+  {{ range $p := .ByDate.Reverse }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time>{{ end }}
+    {{ with .Params.abstract }}{{ $p.RenderString (dict "display" "block") . }}{{ end }}
+  </li>
+  {{ end }}
+</ul>

@@ -1,0 +1,10 @@
+# Pandoc defaults for PDFs. Run from the repository root, like Hugo does.
+from: markdown
+pdf-engine: typst
+citeproc: true
+# Site-wide defaults (e.g. author); a paper's own header wins.
+metadata-files:
+  - config/_default/params.yaml
+variables:
+  papersize: a4
+  section-numbering: "1."

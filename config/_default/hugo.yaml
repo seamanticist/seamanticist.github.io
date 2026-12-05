@@ -1,0 +1,32 @@
+baseURL: https://seamanticist.github.io/
+locale: en
+title: seamanticist
+enableRobotsTXT: true
+
+# Route every .md through Pandoc so the web page and the PDF share one renderer.
+mediaTypes:
+  text/markdown:
+    suffixes: [markdown, mdown]
+  text/pandoc:
+    suffixes: [md, pandoc, pdc]
+
+security:
+  exec:
+    allow: ['^pandoc$', '^git$']
+
+permalinks:
+  page:
+    papers: /papers/:contentbasename/
+
+taxonomies:
+  tag: tags
+
+outputs:
+  home: [html, rss]
+  section: [html, rss]
+
+# PDFs are built outside Hugo (tools/pdf.sh) and served alongside each paper.
+module:
+  mounts:
+    - {source: static, target: static}
+    - {source: .pdf, target: static}

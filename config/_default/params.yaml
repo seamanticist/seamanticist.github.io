@@ -1,0 +1,3 @@
+# Also passed to Pandoc as --metadata-file for PDFs; a paper's own header overrides these.
+author: seamanticist
+description: Papers by seamanticist.
