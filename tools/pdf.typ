@@ -7,14 +7,22 @@
 
 #show table: set par(justify: false)
 #show table: set text(size: 0.85em, hyphenate: false)
-#set table(inset: (x: 5pt, y: 4pt))
+// Booktabs: thick top and bottom rules, thin rule under the header (Pandoc emits it), shaded alternate body rows.
+#set table(
+  inset: (x: 5pt, y: 4pt),
+  stroke: none,
+  fill: (_, y) => if y > 0 and calc.even(y) { luma(242) },
+)
+#set table.hline(stroke: 0.5pt)
+#show table: it => box(stroke: (top: 1pt, bottom: 1pt), it)
 #show table.cell.where(y: 0): set text(weight: "bold")
 
 // Keep tables and code on one page, unless taller than a page, where keeping would overflow it.
-#let keep(it) = layout(size => {
+#let keep(it, spacing: auto) = layout(size => {
   let h = measure(block(width: size.width, it)).height
-  block(breakable: h > size.height, width: 100%, it)
+  block(breakable: h > size.height, width: 100%, above: spacing, below: spacing, it)
 })
 #show figure.where(kind: table): set block(breakable: true)
-#show figure.where(kind: table): keep
+// Extra space sets tables apart from the surrounding paragraphs.
+#show figure.where(kind: table): keep.with(spacing: 2em)
 #show raw.where(block: true): it => keep(block(width: 100%, inset: 6pt, fill: luma(245), it))
