@@ -1,8 +1,16 @@
 # Pandoc defaults for PDFs. Run from the repository root, like Hugo does.
 from: markdown
 pdf-engine: typst
+# Only the bundled fonts in tools/fonts plus Typst's built-ins, so local and CI PDFs are identical.
+pdf-engine-opts:
+  - --font-path=tools/fonts
+  - --ignore-system-fonts
 citeproc: true
 csl: tools/acm.csl
+filters:
+  - tools/pdf.lua
+include-in-header:
+  - tools/pdf.typ
 metadata:
   link-citations: true
 # Site-wide defaults (e.g. author); a paper's own header wins.
@@ -10,4 +18,13 @@ metadata-files:
   - config/_default/params.yaml
 variables:
   papersize: a4
+  # 40mm side margins at 11pt give about 80 characters per line.
+  margin:
+    x: 40mm
+    y: 30mm
+  fontsize: 11pt
+  linestretch: 1.25
+  mainfont: Libertinus Serif
+  mathfont: Libertinus Math
+  codefont: Inconsolata
   section-numbering: "1."

@@ -40,6 +40,10 @@ If the paper has figures or a bibliography, make it a folder instead: `content/p
 | `draft`    | `true` keeps it off the site (visible in `make serve`).   |
 | `pdf`      | `false` skips the PDF.                                    |
 
+### Tables
+
+Alignment comes from the separator row: `:---` left, `:---:` centred, `---:` right. Without colons a column is left-aligned. In the PDF, column widths follow the content, and a table stays on one page unless it is taller than a page. Wrap a wide table in `::: landscape` ... `:::` to print it on a sideways PDF page; the web page ignores the wrapper.
+
 ### Citations
 
 Hugo hides the header from Pandoc, so the bibliography and citation style go in a second block at the end of the file. Paths are relative to the repository root:
@@ -77,7 +81,10 @@ Pushing to `master` publishes via `.github/workflows/publish.yml`. One-time setu
 
 PDFs are rebuilt by `make pdf`; `make serve` does not watch for changes to them.
 
+PDF typesetting lives in `tools/pdf.yaml` (page, fonts), `tools/pdf.typ` (Typst rules) and `tools/pdf.lua` (table widths, landscape). PDFs use only the fonts in `tools/fonts/` and those built into Typst, so they are identical locally and on CI.
+
 ## Licences
 
 - Papers (`content/`): [CC BY 4.0](content/LICENSE)
+- Fonts (`tools/fonts/`): [SIL Open Font License 1.1](tools/fonts/) - Libertinus Math 7.051, Inconsolata 3.000
 - Everything else: [MIT](LICENSE)
