@@ -3,6 +3,8 @@ from: markdown
 pdf-engine: typst
 citeproc: true
 csl: tools/acm.csl
+metadata:
+  link-citations: true
 # Site-wide defaults (e.g. author); a paper's own header wins.
 metadata-files:
   - config/_default/params.yaml

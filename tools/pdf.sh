@@ -1,15 +1,17 @@
 #!/bin/sh
-# Check citation styles, then render every published paper to .pdf/papers/<slug>/<slug>.pdf, unless its header sets `pdf: false`.
+# Check citation settings, then render every published paper to .pdf/papers/<slug>/<slug>.pdf, unless its header sets `pdf: false`.
 set -eu
 
-# Hugo cannot pass --csl to Pandoc, so a paper without `csl:` silently gets author-year citations on the web.
-missing=$(grep -rl --include='*.md' '^bibliography:' content/papers | while IFS= read -r src; do
-	grep -q '^csl:' "$src" || echo "$src"
-done)
-if [ -n "$missing" ]; then
-	printf 'error: missing "csl: tools/acm.csl" in the bibliography block of:\n%s\n' "$missing" >&2
-	exit 1
-fi
+# Hugo cannot pass options to Pandoc, so a paper missing these lines silently renders differently on the web.
+for line in 'csl: tools/acm.csl' 'link-citations: true'; do
+	missing=$(grep -rl --include='*.md' '^bibliography:' content/papers | while IFS= read -r src; do
+		grep -qx "$line" "$src" || echo "$src"
+	done)
+	if [ -n "$missing" ]; then
+		printf 'error: missing "%s" in the bibliography block of:\n%s\n' "$line" "$missing" >&2
+		exit 1
+	fi
+done
 
 out=.pdf
 rm -rf "$out"
