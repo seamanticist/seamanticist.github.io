@@ -58,4 +58,6 @@ footer.site { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--r
 .references { font-size: 0.95em; }
 .csl-entry { margin-bottom: 0.5rem; }
 .hanging-indent .csl-entry { padding-left: 2em; text-indent: -2em; }
+.csl-left-margin { float: left; width: 2.5em; }
+.csl-right-inline { margin-left: 2.5em; }
 .footnotes { font-size: 0.9em; }

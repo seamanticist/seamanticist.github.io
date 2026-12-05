@@ -33,4 +33,5 @@ Citations use Pandoc syntax [@knuth1984; see also @lamport1994, p. 12].^[Footnot
 
 ---
 bibliography: content/papers/example/references.bib
+csl: tools/acm.csl
 ...

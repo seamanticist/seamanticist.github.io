@@ -42,7 +42,7 @@ If the paper has figures or a bibliography, make it a folder instead: `content/p
 
 ### Citations
 
-Hugo hides the header from Pandoc, so the bibliography goes in a second block at the end of the file. Paths are relative to the repository root:
+Hugo hides the header from Pandoc, so the bibliography and citation style go in a second block at the end of the file. Paths are relative to the repository root:
 
 ```markdown
 As shown by @knuth1984 [p. 12].
@@ -54,8 +54,11 @@ As shown by @knuth1984 [p. 12].
 
 ---
 bibliography: content/papers/<name>/references.bib
+csl: tools/acm.csl
 ...
 ```
+
+Citations use the ACM style (`tools/acm.csl`, from [citation-style-language/styles](https://github.com/citation-style-language/styles/blob/c18c1a491dc6c5db555185e9858561c8357af943/association-for-computing-machinery.csl), CC BY-SA 3.0). `make pdf` fails if a paper has a `bibliography:` without a `csl:`.
 
 See `content/papers/example/` (a draft) for a full example.
 
