@@ -127,13 +127,19 @@ footer.site a { color: inherit; }
   .toc-inline { display: none; }
 }
 
-/* Listings */
-.papers { list-style: none; padding: 0; }
-.papers li { margin-bottom: 2.25rem; }
-.papers li > a { font-weight: 700; font-size: 1.1em; text-decoration: none; }
-.papers li > a:hover { text-decoration: underline; }
-.papers time { display: block; color: var(--muted); font-size: 0.85em; }
-.papers p { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.95em; }
+/* Listings: each paper separated by a rule; abstracts cut to 4 lines. */
+.papers { list-style: none; padding: 0; margin: 0; }
+.papers li { padding: 1.75rem 0; border-top: 1px solid var(--border); }
+.papers li:last-child { border-bottom: 1px solid var(--border); }
+.papers li > a { font-weight: 700; font-size: 1.15em; line-height: 1.3; text-decoration: none; color: var(--text); }
+.papers li > a:hover { color: var(--link); }
+.papers-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0; margin: 0.45rem 0 0.7rem; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.02em; }
+.papers-meta > * + *::before { content: "\00b7"; margin: 0 0.6em; color: var(--muted); }
+.papers-meta .tag { color: var(--muted); text-decoration: none; }
+.papers-meta .tag:hover { color: var(--link); }
+.papers-abstract { color: var(--muted); font-size: 0.95em; line-height: 1.55; }
+.papers-abstract p { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.papers-abstract p + p { display: none; }
 
 /* References and notes */
 .references, .footnotes { font-size: 0.9em; }

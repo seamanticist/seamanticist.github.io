@@ -29,7 +29,9 @@ while IFS= read -r src; do
 		*) slug=$(basename "$src" .md) ;;
 	esac
 
-	mkdir -p "$out/papers/$slug"
+	mkdir -p "$out/papers/$slug" "$out/pages"
 	echo "pdf: $src"
 	pandoc "$src" --defaults tools/pdf.yaml --resource-path ".:$(dirname "$src")" -o "$out/papers/$slug/$slug.pdf"
+	# Page count for the listings, from the PDF's page tree; Typst writes the root uncompressed.
+	grep -ao '/Type/Pages/Count [0-9]*' "$out/papers/$slug/$slug.pdf" | awk '$NF > max { max = $NF } END { print max }' > "$out/pages/$slug"
 done

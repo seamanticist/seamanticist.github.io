@@ -22,13 +22,15 @@ permalinks:
 
 taxonomies:
   tag: tags
+# Show tags as written in the header ("llm-evaluation"), not title-cased.
+titleCaseStyle: none
 
 outputs:
   home: [html, rss]
   section: [html, rss]
 
-# PDFs are built outside Hugo (tools/pdf.sh) and served alongside each paper.
+# PDFs are built outside Hugo (tools/pdf.sh) and served alongside each paper; .pdf/pages holds page counts and is not served.
 module:
   mounts:
     - {source: static, target: static}
-    - {source: .pdf, target: static}
+    - {source: .pdf/papers, target: static/papers}
