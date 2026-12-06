@@ -54,7 +54,6 @@ TODO: the Ministry of Business, Innovation and Employment's briefing of 2 July 2
 
 # The Markers, Scored
 
-::: landscape
 | Marker | Status at 6 December 2026 | Evidence |
 |:---|:---:|:---:|
 | **Who buys Southland** | Unresolved | Datagrid's customers are undisclosed [@dcnz2026datagrid]; Sharon AI's lab is unnamed [@sharonai2026q3]. Anthropic registered a New Zealand company three days before Sharon AI's announcement [@businessdesk2026anthropic], which is suggestive but not evidence. |
@@ -63,7 +62,6 @@ TODO: the Ministry of Business, Innovation and Employment's briefing of 2 July 2
 | **Export-control status** | Triggered | The US removed the 2025 tiers and licensed chips to five countries, including Singapore; New Zealand is unlisted [@mayerbrown2026remote]. |
 
 Table: The four markers from the original paper, two months on. One has been triggered by the exporting state, and the one the host controls has not moved.
-:::
 
 # Limitations
 
