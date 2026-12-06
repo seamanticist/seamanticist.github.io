@@ -11,17 +11,21 @@
     {{- end }}
   </div>
 
+  {{- /* Menus are alphabetical; the default is still the first entry of each data file. */}}
+  {{- $texture := index hugo.Data.textures 0 }}
   <button type="button" class="pick-button" data-picker="texture" aria-haspopup="listbox" aria-expanded="false" title="Background texture (x)">texture</button>
-  <div class="picker" id="picker-texture" role="listbox" aria-label="Background texture" hidden>
-    {{- range $i, $t := hugo.Data.textures }}
-    <button type="button" role="option" data-value="{{ $t.id }}">{{ $t.name }}{{ if eq $i 0 }} <span class="hint">default</span>{{ end }}</button>
+  <div class="picker" id="picker-texture" role="listbox" aria-label="Background texture" data-default="{{ $texture.id }}" hidden>
+    {{- $none := where hugo.Data.textures "id" "none" }}
+    {{- range sort (where hugo.Data.textures "id" "ne" "none") "name" | append $none }}
+    <button type="button" role="option" data-value="{{ .id }}">{{ .name }}{{ if eq .id $texture.id }} <span class="hint">default</span>{{ end }}</button>
     {{- end }}
   </div>
 
+  {{- $font := index hugo.Data.fonts 0 }}
   <button type="button" class="pick-button" data-picker="font" aria-haspopup="listbox" aria-expanded="false" title="Font (f)">font</button>
-  <div class="picker" id="picker-font" role="listbox" aria-label="Font" hidden>
-    {{- range $i, $f := hugo.Data.fonts }}
-    <button type="button" role="option" data-value="{{ $f.id }}" style="font-family: {{ $f.family | safeCSS }}">{{ $f.name }}{{ if eq $i 0 }} <span class="hint">default</span>{{ end }}{{ if eq $f.id "libertinus-serif" }} <span class="hint">as in the PDF</span>{{ end }}</button>
+  <div class="picker" id="picker-font" role="listbox" aria-label="Font" data-default="{{ $font.id }}" hidden>
+    {{- range sort hugo.Data.fonts "name" }}
+    <button type="button" role="option" data-value="{{ .id }}" style="font-family: {{ .family | safeCSS }}">{{ .name }}{{ if eq .id $font.id }} <span class="hint">default</span>{{ end }}{{ if eq .id "libertinus-serif" }} <span class="hint">as in the PDF</span>{{ end }}</button>
     {{- end }}
   </div>
 </div>

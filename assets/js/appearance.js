@@ -5,7 +5,7 @@
   var kinds = ["theme", "texture", "font"];
   var shortcuts = { t: "theme", x: "texture", f: "font" };
   var fallback = { theme: "system" };
-  kinds.slice(1).forEach(function (k) { fallback[k] = document.querySelector("#picker-" + k + " [role=option]").dataset.value; });
+  kinds.slice(1).forEach(function (k) { fallback[k] = document.getElementById("picker-" + k).dataset.default; });
   var open = null;
 
   function saved(kind) {
