@@ -86,5 +86,5 @@ PDF typesetting lives in `tools/pdf.yaml` (page, fonts), `tools/pdf.typ` (Typst 
 ## Licences
 
 - Papers (`content/`): [CC BY 4.0](content/LICENSE)
-- Fonts (`tools/fonts/`): [SIL Open Font License 1.1](tools/fonts/) - Libertinus Math 7.051, Inconsolata 3.000
+- Fonts (`tools/fonts/`, `static/fonts/`): SIL Open Font License 1.1, licence file beside each font
 - Everything else: [MIT](LICENSE)

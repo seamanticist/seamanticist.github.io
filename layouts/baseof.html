@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Params.abstract }}{{ $.RenderString . | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}">
-  {{ with resources.Get "css/main.css" | minify | fingerprint }}
+  {{- /* Runs before first paint so a saved theme or font never flashes the default. */}}
+  <script>
+    (function () {
+      var d = document.documentElement, t, f;
+      try { t = localStorage.getItem("theme"); f = localStorage.getItem("font"); } catch (e) {}
+      if (!t || t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "flexoki-dark" : "flexoki-light";
+      d.dataset.theme = t;
+      if (f) d.dataset.font = f;
+    })();
+  </script>
+  {{ $schemes := resources.Get "css/schemes.css" | resources.ExecuteAsTemplate "css/schemes.css" . }}
+  {{ with slice $schemes (resources.Get "css/main.css") | resources.Concat "css/site.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{ end }}
   {{ with .OutputFormats.Get "rss" }}
