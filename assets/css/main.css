@@ -12,7 +12,7 @@ body {
 }
 
 /* One reading column, about 70 characters wide whatever the font. */
-header.site, main, footer.site { max-width: var(--measure); margin-left: auto; margin-right: auto; }
+header.site, main, footer.site { max-width: calc(var(--measure) * 1.1875rem); margin-left: auto; margin-right: auto; }
 
 a { color: var(--link); text-decoration-thickness: 0.06em; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 0.12em; }
@@ -97,6 +97,35 @@ footer.site a { color: inherit; }
 .paper > h2 { font-size: 1.15em; margin: 1.8em 0 0.6em; }
 .paper > h3 { font-size: 1em; margin: 1.5em 0 0.5em; }
 .tags a { margin-right: 0.75rem; font-size: 0.85em; color: var(--muted); }
+
+/* Section numbers as in the PDF ("4.3."); `{.unnumbered}` headings are skipped. layouts/_partials/toc.html numbers the contents the same way. */
+.paper { counter-reset: h1; }
+.paper > h1:not(.unnumbered) { counter-increment: h1; counter-reset: h2; }
+.paper > h2:not(.unnumbered) { counter-increment: h2; counter-reset: h3; }
+.paper > h3:not(.unnumbered) { counter-increment: h3; }
+.paper > h1:not(.unnumbered)::before { content: counter(h1) ". "; }
+.paper > h2:not(.unnumbered)::before { content: counter(h1) "." counter(h2) ". "; }
+.paper > h3:not(.unnumbered)::before { content: counter(h1) "." counter(h2) "." counter(h3) ". "; }
+.paper > :is(h1, h2, h3)::before { color: var(--muted); font-weight: 400; }
+
+/* Contents: collapsible under the abstract on narrow screens, a sticky sidebar left of the text on wide ones. */
+.toc { list-style: none; margin: 0; padding: 0; font-size: 0.85rem; line-height: 1.4; }
+.toc li { margin: 0.3em 0; }
+.toc .toc-2 { padding-left: 1.6em; font-size: 0.95em; }
+.toc a { display: block; color: var(--muted); text-decoration: none; }
+.toc a:hover, .toc a[aria-current] { color: var(--text); }
+.toc a[aria-current] { font-weight: 700; }
+.toc-num { font-variant-numeric: tabular-nums; }
+.toc-inline { margin: -1rem 0 2.5rem; }
+.toc-inline summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; }
+.toc-inline .toc { margin-top: 0.75rem; }
+.toc-side { display: none; }
+@media (min-width: 75rem) {
+  main { position: relative; }
+  .toc-side { display: block; position: absolute; top: 0; bottom: 0; right: calc(100% + 3rem); width: 14rem; }
+  .toc-side .toc { position: sticky; top: 2rem; max-height: calc(100vh - 4rem); overflow-y: auto; }
+  .toc-inline { display: none; }
+}
 
 /* Listings */
 .papers { list-style: none; padding: 0; }

@@ -1,4 +1,8 @@
 {{ define "main" }}
+{{- $toc := partial "toc.html" . }}
+{{- with $toc }}
+<nav class="toc-side" aria-label="Contents">{{ . }}</nav>
+{{- end }}
 <article class="paper">
   <header>
     <h1>{{ .Title }}</h1>
@@ -17,10 +21,19 @@
       {{ $.RenderString (dict "display" "block") . }}
     </section>
     {{ end }}
+    {{- with $toc }}
+    <details class="toc-inline">
+      <summary>Contents</summary>
+      {{ . }}
+    </details>
+    {{- end }}
   </header>
   {{ .Content }}
   {{ with .GetTerms "tags" }}
   <p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> {{ end }}</p>
   {{ end }}
 </article>
+{{- with $toc }}
+{{ with resources.Get "js/toc.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+{{- end }}
 {{ end }}

@@ -1,0 +1,23 @@
+{{- /* Contents list for a Pandoc-rendered page; Hugo's .TableOfContents is empty for Pandoc output. Returns the list HTML, or "" with fewer than 3 entries. */ -}}
+{{- $items := slice }}
+{{- $n1 := 0 }}{{ $n2 := 0 }}
+{{- range $m := findRESubmatch `<h([12])([^>]*)>([\s\S]*?)</h[12]>` .Content }}
+  {{- $level := index $m 1 }}{{ $attrs := index $m 2 }}
+  {{- with findRESubmatch `id="([^"]+)"` $attrs 1 }}
+    {{- $id := index . 0 1 }}
+    {{- /* Same numbering as the PDF and the CSS counters in main.css. */}}
+    {{- $num := "" }}
+    {{- if not (strings.Contains $attrs "unnumbered") }}
+      {{- if eq $level "1" }}{{ $n1 = add $n1 1 }}{{ $n2 = 0 }}{{ $num = printf "%d." $n1 }}
+      {{- else }}{{ $n2 = add $n2 1 }}{{ $num = printf "%d.%d." $n1 $n2 }}{{ end }}
+    {{- end }}
+    {{- $items = $items | append (dict "level" $level "id" $id "num" $num "text" (index $m 3 | plainify | htmlUnescape | replaceRE `\s+` " ")) }}
+  {{- end }}
+{{- end }}
+{{- if ge (len $items) 3 }}
+<ol class="toc">
+  {{- range $items }}
+  <li class="toc-{{ .level }}"><a href="#{{ .id }}">{{ with .num }}<span class="toc-num">{{ . }}</span> {{ end }}{{ .text }}</a></li>
+  {{- end }}
+</ol>
+{{- end }}
