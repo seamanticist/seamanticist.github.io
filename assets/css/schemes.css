@@ -29,16 +29,25 @@
 {{- end }}
 
 {{- range hugo.Data.themes }}
-:root[data-theme="{{ .id }}"] { color-scheme: {{ cond .dark "dark" "light" }}; --bg: {{ .bg }}; --surface: {{ .surface }}; --border: {{ .border }}; --text: {{ .text }}; --muted: {{ .muted }}; --link: {{ .link }};{{ range $i, $c := .swatch }} --sw{{ $i }}: {{ $c }};{{ end }} }
+:root[data-theme="{{ .id }}"] { color-scheme: {{ cond .dark "dark" "light" }}; --dark: {{ cond .dark 1 0 }}; --bg: {{ .bg }}; --surface: {{ .surface }}; --border: {{ .border }}; --text: {{ .text }}; --muted: {{ .muted }}; --link: {{ .link }};{{ range $i, $c := .swatch }} --sw{{ $i }}: {{ $c }};{{ end }} }
 [data-swatch="{{ .id }}"] {{ "{" }}{{ range $i, $c := .swatch }} --sw{{ $i }}: {{ $c }};{{ end }} --bg: {{ .bg }}; --text: {{ .text }}; }
 {{- end }}
 
 {{- /* Without JavaScript, follow the system with the Flexoki pair. */}}
 {{- with index (where hugo.Data.themes "id" "flexoki-light") 0 }}
-:root:not([data-theme]) { color-scheme: light; --bg: {{ .bg }}; --surface: {{ .surface }}; --border: {{ .border }}; --text: {{ .text }}; --muted: {{ .muted }}; --link: {{ .link }}; }
+:root:not([data-theme]) { color-scheme: light; --dark: 0; --bg: {{ .bg }}; --surface: {{ .surface }}; --border: {{ .border }}; --text: {{ .text }}; --muted: {{ .muted }}; --link: {{ .link }}; }
 {{- end }}
 {{- with index (where hugo.Data.themes "id" "flexoki-dark") 0 }}
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) { color-scheme: dark; --bg: {{ .bg }}; --surface: {{ .surface }}; --border: {{ .border }}; --text: {{ .text }}; --muted: {{ .muted }}; --link: {{ .link }}; }
+  :root:not([data-theme]) { color-scheme: dark; --dark: 1; --bg: {{ .bg }}; --surface: {{ .surface }}; --border: {{ .border }}; --text: {{ .text }}; --muted: {{ .muted }}; --link: {{ .link }}; }
 }
+{{- end }}
+
+{{- /* Textures; the first is the default, also without JavaScript. */}}
+{{- range $i, $t := hugo.Data.textures }}
+{{- $img := "none" }}
+{{- with $t.svg }}
+{{- $img = printf `url("data:image/svg+xml;base64,%s")` (printf `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240">%s</svg>` . | base64Encode) }}
+{{- end }}
+{{ if eq $i 0 }}:root, {{ end }}:root[data-texture="{{ $t.id }}"] { --texture: {{ $img | safeCSS }}; --texture-light: {{ $t.light }}; --texture-dark: {{ $t.dark }}; }
 {{- end }}

@@ -1,4 +1,4 @@
-# Each theme's official palette; text, muted and link colours checked for WCAG AA (4.5:1) against bg.
+# Each theme's official palette; text, muted and link colours keep at least 5:1 contrast on bg, so WCAG AA (4.5:1) holds under any texture.
 - id: flexoki-dark
   name: Flexoki Dark
   dark: true
@@ -7,7 +7,7 @@
   border: "#282726"
   text: "#cecdc3"
   muted: "#878580"
-  link: "#4385be"
+  link: "#3aa99f"
   swatch: ["#ce5d97", "#4385be", "#879a39", "#d0a215", "#d14d41"]
 - id: github-dark-dimmed
   name: GitHub Dark Dimmed
@@ -16,7 +16,7 @@
   surface: "#292f36"
   border: "#3d444c"
   text: "#adbac7"
-  muted: "#838f9c"
+  muted: "#8e9aa7"
   link: "#39c5cf"
   swatch: ["#b083f0", "#539bf5", "#57ab5a", "#c69026", "#f47067"]
 - id: one-dark-pro
@@ -26,7 +26,7 @@
   surface: "#2c313a"
   border: "#3e4451"
   text: "#abb2bf"
-  muted: "#8e949f"
+  muted: "#959ba6"
   link: "#61afef"
   swatch: ["#c678dd", "#61afef", "#98c379", "#e5c07b", "#e06c75"]
 - id: dracula
@@ -36,7 +36,7 @@
   surface: "#323440"
   border: "#50525b"
   text: "#f8f8f2"
-  muted: "#8894b8"
+  muted: "#8f9abb"
   link: "#8be9fd"
   swatch: ["#ff79c6", "#bd93f9", "#50fa7b", "#f1fa8c", "#ff5555"]
 - id: monokai-pro
@@ -46,7 +46,7 @@
   surface: "#383538"
   border: "#555256"
   text: "#fcfcfa"
-  muted: "#939293"
+  muted: "#a09fa0"
   link: "#78dce8"
   swatch: ["#ab9df2", "#fc9867", "#a9dc76", "#ffd866", "#ff6188"]
 - id: night-owl
@@ -56,7 +56,7 @@
   surface: "#0a2031"
   border: "#293c4d"
   text: "#d6deeb"
-  muted: "#808286"
+  muted: "#86898d"
   link: "#21c7a8"
   swatch: ["#c792ea", "#82aaff", "#22da6e", "#addb67", "#ef5350"]
 - id: tokyo-night
@@ -66,7 +66,7 @@
   surface: "#222430"
   border: "#3a3c4e"
   text: "#c0caf5"
-  muted: "#7d85ab"
+  muted: "#828ab0"
   link: "#7dcfff"
   swatch: ["#bb9af7", "#7aa2f7", "#9ece6a", "#e0af68", "#f7768e"]
 - id: catppuccin-mocha
@@ -76,7 +76,7 @@
   surface: "#272738"
   border: "#404155"
   text: "#cdd6f4"
-  muted: "#8387a0"
+  muted: "#8d92ab"
   link: "#94e2d5"
   swatch: ["#f5c2e7", "#89b4fa", "#a6e3a1", "#f9e2af", "#f38ba8"]
 - id: gruvbox-dark
@@ -86,8 +86,8 @@
   surface: "#32312f"
   border: "#4e4b44"
   text: "#ebdbb2"
-  muted: "#9b8c7a"
-  link: "#689d6a"
+  muted: "#a49580"
+  link: "#779f95"
   swatch: ["#b16286", "#458588", "#98971a", "#d79921", "#cc241d"]
 - id: nord
   name: Nord
@@ -96,7 +96,7 @@
   surface: "#373d49"
   border: "#4f5662"
   text: "#d8dee9"
-  muted: "#969eae"
+  muted: "#9fa7b6"
   link: "#88c0d0"
   swatch: ["#b48ead", "#81a1c1", "#a3be8c", "#ebcb8b", "#bf616a"]
 - id: kanagawa-wave
@@ -106,8 +106,8 @@
   surface: "#282830"
   border: "#434245"
   text: "#dcd7ba"
-  muted: "#8c8a7d"
-  link: "#6a9589"
+  muted: "#929081"
+  link: "#7e9cd8"
   swatch: ["#957fb8", "#7e9cd8", "#76946a", "#c0a36e", "#c34043"]
 - id: rose-pine
   name: Rosé Pine
@@ -116,7 +116,7 @@
   surface: "#23212e"
   border: "#3e3d4c"
   text: "#e0def4"
-  muted: "#85819c"
+  muted: "#8a87a2"
   link: "#ebbcba"
   swatch: ["#c4a7e7", "#9ccfd8", "#31748f", "#f6c177", "#eb6f92"]
 - id: flexoki-light
@@ -126,7 +126,7 @@
   surface: "#f2f0e5"
   border: "#e6e4d9"
   text: "#100f0f"
-  muted: "#6f6e69"
+  muted: "#6a6964"
   link: "#205ea6"
   swatch: ["#a02f6f", "#205ea6", "#66800b", "#ad8301", "#af3029"]
 - id: github-light
@@ -137,7 +137,7 @@
   border: "#c8c9cb"
   text: "#1f2328"
   muted: "#57606a"
-  link: "#1b7c83"
+  link: "#0969da"
   swatch: ["#8250df", "#0969da", "#116329", "#4d2d00", "#cf222e"]
 - id: catppuccin-latte
   name: Catppuccin Latte
@@ -146,8 +146,8 @@
   surface: "#e4e6ec"
   border: "#c8cbd5"
   text: "#4c4f69"
-  muted: "#696c82"
-  link: "#2364e7"
+  muted: "#60637b"
+  link: "#2a60d2"
   swatch: ["#ea76cb", "#1e66f5", "#40a02b", "#df8e1d", "#d20f39"]
 - id: solarized-light
   name: Solarized Light
@@ -156,6 +156,6 @@
   surface: "#eee8d5"
   border: "#e0dac6"
   text: "#586e75"
-  muted: "#5e747c"
-  link: "#4c758c"
+  muted: "#586e75"
+  link: "#586e75"
   swatch: ["#6c71c4", "#268bd2", "#859900", "#b58900", "#dc322f"]

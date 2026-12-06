@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Params.abstract }}{{ $.RenderString . | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}">
-  {{- /* Runs before first paint so a saved theme or font never flashes the default. */}}
+  {{- /* Runs before first paint so a saved theme, texture or font never flashes the default. */}}
   <script>
     (function () {
-      var d = document.documentElement, t, f;
-      try { t = localStorage.getItem("theme"); f = localStorage.getItem("font"); } catch (e) {}
+      var d = document.documentElement, t, x, f;
+      try { t = localStorage.getItem("theme"); x = localStorage.getItem("texture"); f = localStorage.getItem("font"); } catch (e) {}
       if (!t || t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "flexoki-dark" : "flexoki-light";
       d.dataset.theme = t;
+      if (x) d.dataset.texture = x;
       if (f) d.dataset.font = f;
     })();
   </script>

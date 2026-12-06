@@ -1,8 +1,6 @@
-{{- /* Theme and font pickers. Choices are saved in localStorage and applied before paint by the script in baseof.html. */ -}}
+{{- /* Theme, texture and font menus. Choices are saved in localStorage and applied before paint by the script in baseof.html. */ -}}
 <div class="appearance">
-  <button type="button" class="pick-button" data-picker="theme" aria-haspopup="listbox" aria-expanded="false" title="Colour theme (t)">
-    theme <span class="swatch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-  </button>
+  <button type="button" class="pick-button" data-picker="theme" aria-haspopup="listbox" aria-expanded="false" title="Colour theme (t)">theme</button>
   <div class="picker" id="picker-theme" role="listbox" aria-label="Colour theme" hidden>
     <button type="button" role="option" data-value="system">System <span class="hint">Flexoki, follows your OS</span></button>
     {{- range $dark := slice true false }}
@@ -13,9 +11,14 @@
     {{- end }}
   </div>
 
-  <button type="button" class="pick-button" data-picker="font" aria-haspopup="listbox" aria-expanded="false" title="Font (f)">
-    font <span class="font-sample" aria-hidden="true">Aa</span>
-  </button>
+  <button type="button" class="pick-button" data-picker="texture" aria-haspopup="listbox" aria-expanded="false" title="Background texture (x)">texture</button>
+  <div class="picker" id="picker-texture" role="listbox" aria-label="Background texture" hidden>
+    {{- range $i, $t := hugo.Data.textures }}
+    <button type="button" role="option" data-value="{{ $t.id }}">{{ $t.name }}{{ if eq $i 0 }} <span class="hint">default</span>{{ end }}</button>
+    {{- end }}
+  </div>
+
+  <button type="button" class="pick-button" data-picker="font" aria-haspopup="listbox" aria-expanded="false" title="Font (f)">font</button>
   <div class="picker" id="picker-font" role="listbox" aria-label="Font" hidden>
     {{- range $i, $f := hugo.Data.fonts }}
     <button type="button" role="option" data-value="{{ $f.id }}" style="font-family: {{ $f.family | safeCSS }}">{{ $f.name }}{{ if eq $i 0 }} <span class="hint">as in the PDF</span>{{ end }}</button>

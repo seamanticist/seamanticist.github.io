@@ -1,18 +1,20 @@
-// Theme and font pickers: arrow keys or hover preview, Enter or click keeps, Esc or clicking outside restores.
+// Theme, texture and font menus: arrow keys or hover preview, Enter or click keeps, Esc or clicking outside restores.
 (function () {
   var root = document.documentElement;
   var dark = matchMedia("(prefers-color-scheme: dark)");
-  var keys = { theme: "theme", font: "font" };
-  var fallback = { theme: "system", font: document.querySelector("#picker-font [role=option]").dataset.value };
+  var kinds = ["theme", "texture", "font"];
+  var shortcuts = { t: "theme", x: "texture", f: "font" };
+  var fallback = { theme: "system" };
+  kinds.slice(1).forEach(function (k) { fallback[k] = document.querySelector("#picker-" + k + " [role=option]").dataset.value; });
   var open = null;
 
   function saved(kind) {
-    try { return localStorage.getItem(keys[kind]) || fallback[kind]; } catch (e) { return fallback[kind]; }
+    try { return localStorage.getItem(kind) || fallback[kind]; } catch (e) { return fallback[kind]; }
   }
 
   function apply(kind, value) {
     if (kind === "theme") root.dataset.theme = value === "system" ? (dark.matches ? "flexoki-dark" : "flexoki-light") : value;
-    else root.dataset.font = value;
+    else root.dataset[kind] = value;
   }
 
   function options(kind) {
@@ -46,7 +48,7 @@
   }
 
   function keep(kind, value) {
-    try { localStorage.setItem(keys[kind], value); } catch (e) {}
+    try { localStorage.setItem(kind, value); } catch (e) {}
     apply(kind, value);
     close(false);
   }
@@ -55,7 +57,7 @@
     b.addEventListener("click", function () { open === b.dataset.picker ? close(true) : show(b.dataset.picker); });
   });
 
-  ["theme", "font"].forEach(function (kind) {
+  kinds.forEach(function (kind) {
     options(kind).forEach(function (o) {
       o.addEventListener("focus", function () { apply(kind, o.dataset.value); });
       o.addEventListener("mouseenter", function () { o.focus(); });
@@ -72,8 +74,7 @@
       return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
-    if (e.key === "t") show("theme");
-    else if (e.key === "f") show("font");
+    if (shortcuts[e.key]) show(shortcuts[e.key]);
   });
 
   document.addEventListener("click", function (e) {

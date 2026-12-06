@@ -1,3 +1,16 @@
+/* The texture is a greyscale layer over the theme colour, so the hue stays the theme's; surfaces (abstract, code, table rows) stay flat. */
+html { background: var(--bg); }
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--texture);
+  background-size: 240px;
+  opacity: calc(var(--texture-light) * (1 - var(--dark)) + var(--texture-dark) * var(--dark));
+}
+
 body {
   margin: 0;
   padding: 2.5rem 1.25rem 3rem;
@@ -5,7 +18,6 @@ body {
   font-size: 1.1875rem;
   line-height: 1.65;
   color: var(--text);
-  background: var(--bg);
   text-rendering: optimizeLegibility;
   font-kerning: normal;
   -webkit-font-smoothing: antialiased;
@@ -51,15 +63,16 @@ tbody tr:nth-child(even) { background: var(--surface); }
 
 /* Site chrome */
 header.site, footer.site { color: var(--muted); font-size: 0.85rem; }
-header.site { margin-bottom: 3rem; display: flex; align-items: center; gap: 1rem; }
+header.site { margin-bottom: 3rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 1rem; }
 header.site > a { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: 0.02em; margin-right: auto; }
 footer.site { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 footer.site a { color: inherit; }
 
 /* Appearance pickers (layouts/_partials/appearance.html). They need JavaScript, which also sets data-theme. */
 :root:not([data-theme]) .appearance { display: none; }
-.appearance { position: relative; display: flex; gap: 1.25rem; }
-.pick-button { display: inline-flex; align-items: center; gap: 0.5em; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; text-transform: lowercase; cursor: pointer; }
+.appearance { position: relative; display: flex; align-items: baseline; }
+.pick-button { padding: 0; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+.picker + .pick-button::before { content: "|"; margin: 0 0.9em; color: var(--border); }
 .pick-button:hover, .pick-button[aria-expanded="true"] { color: var(--text); }
 .swatch { display: inline-flex; }
 .swatch i { width: 6px; height: 11px; }
@@ -68,7 +81,6 @@ footer.site a { color: inherit; }
 .swatch i:nth-child(3) { background: var(--sw2); }
 .swatch i:nth-child(4) { background: var(--sw3); }
 .swatch i:nth-child(5) { background: var(--sw4); }
-.font-sample { font-family: var(--font); font-size: 1.15em; color: var(--text); }
 .picker {
   position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 10;
   width: 17rem; max-height: min(70vh, 34rem); overflow-y: auto;
