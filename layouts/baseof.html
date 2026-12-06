@@ -28,6 +28,7 @@
 <body>
   <header class="site">
     <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    {{ partial "appearance.html" . }}
   </header>
   <main>
     {{ block "main" . }}{{ end }}
@@ -36,5 +37,8 @@
     Papers licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
   </footer>
+  {{ with resources.Get "js/appearance.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}
 </body>
 </html>

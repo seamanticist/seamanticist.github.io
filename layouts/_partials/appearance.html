@@ -1,0 +1,24 @@
+{{- /* Theme and font pickers. Choices are saved in localStorage and applied before paint by the script in baseof.html. */ -}}
+<div class="appearance">
+  <button type="button" class="pick-button" data-picker="theme" aria-haspopup="listbox" aria-expanded="false" title="Colour theme (t)">
+    theme <span class="swatch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="picker" id="picker-theme" role="listbox" aria-label="Colour theme" hidden>
+    <button type="button" role="option" data-value="system">System <span class="hint">Flexoki, follows your OS</span></button>
+    {{- range $dark := slice true false }}
+    <p class="picker-group">{{ cond $dark "Dark" "Light" }}</p>
+    {{- range where hugo.Data.themes "dark" $dark }}
+    <button type="button" role="option" data-value="{{ .id }}"><span class="swatch" data-swatch="{{ .id }}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>{{ .name }}</button>
+    {{- end }}
+    {{- end }}
+  </div>
+
+  <button type="button" class="pick-button" data-picker="font" aria-haspopup="listbox" aria-expanded="false" title="Font (f)">
+    font <span class="font-sample" aria-hidden="true">Aa</span>
+  </button>
+  <div class="picker" id="picker-font" role="listbox" aria-label="Font" hidden>
+    {{- range $i, $f := hugo.Data.fonts }}
+    <button type="button" role="option" data-value="{{ $f.id }}" style="font-family: {{ $f.family | safeCSS }}">{{ $f.name }}{{ if eq $i 0 }} <span class="hint">as in the PDF</span>{{ end }}</button>
+    {{- end }}
+  </div>
+</div>

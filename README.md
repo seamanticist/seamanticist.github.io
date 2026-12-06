@@ -83,6 +83,8 @@ PDFs are rebuilt by `make pdf`; `make serve` does not watch for changes to them.
 
 PDF typesetting lives in `tools/pdf.yaml` (page, fonts), `tools/pdf.typ` (Typst rules) and `tools/pdf.lua` (table widths, landscape). PDFs use only the fonts in `tools/fonts/` and those built into Typst, so they are identical locally and on CI.
 
+The web page's colour themes and fonts are listed in `data/themes.yaml` and `data/fonts.yaml`; `assets/css/schemes.css` turns them into CSS, and the theme (`t`) and font (`f`) buttons let readers choose. Every theme's text, muted and link colours meet WCAG AA contrast (4.5:1).
+
 ## Licences
 
 - Papers (`content/`): [CC BY 4.0](content/LICENSE)

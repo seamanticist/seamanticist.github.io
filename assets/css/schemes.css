@@ -29,7 +29,8 @@
 {{- end }}
 
 {{- range hugo.Data.themes }}
-:root[data-theme="{{ .id }}"] { color-scheme: {{ cond .dark "dark" "light" }}; --bg: {{ .bg }}; --surface: {{ .surface }}; --border: {{ .border }}; --text: {{ .text }}; --muted: {{ .muted }}; --link: {{ .link }}; }
+:root[data-theme="{{ .id }}"] { color-scheme: {{ cond .dark "dark" "light" }}; --bg: {{ .bg }}; --surface: {{ .surface }}; --border: {{ .border }}; --text: {{ .text }}; --muted: {{ .muted }}; --link: {{ .link }};{{ range $i, $c := .swatch }} --sw{{ $i }}: {{ $c }};{{ end }} }
+[data-swatch="{{ .id }}"] {{ "{" }}{{ range $i, $c := .swatch }} --sw{{ $i }}: {{ $c }};{{ end }} --bg: {{ .bg }}; --text: {{ .text }}; }
 {{- end }}
 
 {{- /* Without JavaScript, follow the system with the Flexoki pair. */}}
