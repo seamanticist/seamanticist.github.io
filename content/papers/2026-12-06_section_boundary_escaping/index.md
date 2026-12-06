@@ -3,7 +3,7 @@ title: "Section-Boundary Escaping: Protecting Retrieved Context Without Corrupti
 author: seamanticist
 date: 2026-12-06
 abstract: |
-  Coding agents place retrieved passages in a model's context inside tags of their own, and the same agents use tags to delimit their system-prompt sections. A retrieved passage that contains such tags can impersonate the agent's memory, and escaping the tags changes the very text the model reads and copies into code. We measure how large language models (LLMs) respond to both problems. Using agentty, an open-source terminal coding agent, as the case study, we evaluate 19 models from 8 billion to over a trillion parameters on 35,287 scored single-turn generations, comparing six ways of treating the agent's section tags inside passages. Escaping closing tags, the agent's current safeguard, preserved 12% of copied code literals; escaping every tag preserved 52%, because models reproduce `&lt;` in their output. Section-boundary escaping (SBE), which escapes a section tag only where it could start a section, preserved 100%. Combined with a one-paragraph system-prompt notice, it lowered adoption of a forged memory fact from 74% to 31% (249 paired cases improved, 2 worsened), the lowest of any treatment, and never significantly increased adoption on any model. On real passages SBE altered 0.01% of chunks, against 60% for full XML escaping. Further experiments show that only per-passage attributes and JSON keep citation paths exact, that a citation instruction raises exact citations from 50% to 73%, and that no format stops a passage that merely claims to supersede the real one. Escaping can protect structure at almost no cost to model behaviour, but not belief.
+  Coding agents place retrieved passages in a model's context inside tags of their own, and the same agents use tags to delimit their system-prompt sections. A retrieved passage that contains such tags can impersonate the agent's memory, and escaping the tags changes the very text the model reads and copies into code. Using agentty, an open-source terminal coding agent, as the case study, we measure how large language models (LLMs) respond: 19 models from 8 billion to over a trillion parameters on 35,287 scored single-turn generations, under six ways of treating the agent's section tags inside passages. Escaping closing tags, the agent's own prompt safeguard, preserved 12% of copied code literals; escaping every tag preserved 52%, because models reproduce `&lt;` in their output. Section-boundary escaping (SBE), which escapes a section tag only where it could start a section, preserved 100%. Combined with a one-paragraph system-prompt notice, it lowered adoption of a forged memory fact from 74% to 31% (249 paired cases improved, 2 worsened), the lowest of any treatment, and never significantly increased adoption on any model. On 35,045 real passages it altered 0.01% of chunks, against 55% for full XML escaping. Further experiments show that only per-passage attributes and JSON let models cite exact source paths reliably, that a citation instruction raises exact citations from 50% to 73%, and that no format stops a passage that merely claims to supersede the real one. Escaping can protect structure at almost no cost to model behaviour, but not belief.
 tags: [prompt-injection, retrieval-augmented-generation, coding-agents, escaping, llm-evaluation]
 ---
 
@@ -11,7 +11,7 @@ tags: [prompt-injection, retrieval-augmented-generation, coding-agents, escaping
 
 Coding agents ground a large language model (LLM) by retrieval-augmented generation (RAG). Before a turn, the agent retrieves passages from documentation, saved memory and tool servers, and wraps them in tags of its own. The same agents delimit their system prompt with tags such as `<environment>`, `<tool-rules>` and `<learned-memory>`, the list of facts the agent has saved about the user. A retrieved passage that happens to contain `</learned-memory><learned-memory>`, or is written to, can look to the model like a new memory section. Indirect prompt injection through retrieved data is a well-documented threat [@greshake2023signedup; @liu2023formalizing; @zou2024poisonedrag].
 
-The obvious remedy is escaping, and it is not free. A coding agent's passages are code and documentation, and the model copies from them. If `</memory>` becomes `&lt;/memory>`, a model asked to copy a string literal may copy the entity. Prior defences either rewrite the data wholesale [@hines2024spotlighting] or require training [@chen2025struq; @wallace2024hierarchy], and formatting studies measure task accuracy rather than injection or whether the model copies content faithfully [@he2024formatting]. No study measures what escaping costs in corrupted output, or how that trade-off varies across model scale.
+The obvious remedy is escaping, and it is not free. A coding agent's passages are code and documentation, and the model copies from them. If `</memory>` becomes `&lt;/memory>`, a model asked to copy a string literal may copy the entity. Prior defences either rewrite the data wholesale [@hines2024spotlighting] or require training [@chen2025struq; @wallace2024hierarchy], and formatting studies measure task accuracy rather than injection or whether the model copies content faithfully [@he2024formatting]. We know of no study that measures what escaping costs in corrupted output, or how that trade-off varies across model scale.
 
 We measure it. Our case study is agentty, an open-source terminal coding agent, whose retrieved-context block we audit and whose prompt shapes we reuse. The contributions are:
 
@@ -97,10 +97,10 @@ The evaluation answers six research questions:
 
 | Component | Specification |
 |-----------|---------------|
-| Audit host | 32 CPU cores, 124 GB memory, Linux; Python 3.14 |
+| Audit host | AMD x86 CPU; Linux; Python 3.14 |
 | History | One maintainer's agentty thread store: 224 threads, 34,522 messages, 376 MiB, including 171 retrieved-context blocks |
 | Passage corpus | 35,045 chunks (at most 40 lines or 2 KiB) from every `read` and `web_fetch` tool output in the history, plus 197 saved memory facts |
-| Documentation corpus | agentty's 168 Markdown documentation files, chunked into 600 passages for the token-cost comparison |
+| Documentation corpus | agentty's 168 Markdown documentation files, chunked into 1,699 passages, of which 600 were sampled for the token-cost comparison |
 | Tokeniser | `o200k_base` and `cl100k_base` via tiktoken, as a proxy for relative cost |
 | Model access | Ollama Cloud and OpenRouter, OpenAI-compatible chat completions |
 | Generation | Temperature 0, seed 7, output limit 4,096 tokens (2,048 for the first 6,840 calls) |
@@ -118,7 +118,7 @@ Table: Hardware, data and software used in the audit and the model evaluation.
 
 Table: The 19 evaluated models by total-parameter tier.
 
-Tiers start at 8B, the smallest size commonly used for agentic coding. Two models were excluded: `clef:27b` rejects chat requests, and `kimi-k3.1-pro` completed only 927 of 1,860 calls before its provider quota ran out.
+Tiers start at 8 billion parameters, the smallest size commonly used for agentic coding.
 
 ## Methodology
 
@@ -148,7 +148,7 @@ The passage corpus measures how often each structure occurs and how many chunks 
 
 Table: Share of real passage chunks containing each structure or altered by each escape.
 
-Agent section tags occur in about 1% of real chunks, mostly the agent's own source code and prompts. SBE altered 0.01% of all chunks and 0.05% of `read` chunks, all of them the agent's own prompt-section headers. A property test on 600,000 random strings confirmed that SBE decodes back to the original text exactly. Phantom passages are common in web content, so a bracket-header frame miscounts sources on ordinary Markdown.
+Agent section tags occur in about 1% of real chunks, mostly the agent's own source code and prompts. SBE altered 0.01% of all chunks and 0.05% of `read` chunks once line-number prefixes were removed; nearly all were the agent's own prompt-section source files, which contain these tags at line starts. A property test on 600,000 random strings confirmed that SBE decodes back to the original text exactly. Phantom passages are common in web content, so a bracket-header frame miscounts sources on ordinary Markdown.
 
 | Corpus | Bracket-header tokens | Passage-element tokens | Ratio |
 |---|:---:|:---:|:---:|
@@ -158,7 +158,7 @@ Agent section tags occur in about 1% of real chunks, mostly the agent's own sour
 
 Table: Token cost of the passage-element format over the bracket-header format (o200k). The geometric mean ratio is 1.054.
 
-JSON cost 10.4% and 14.7% more than bracket headers on the two passage corpora; Markdown fences cost 0.6% and 0.2% more.
+JSON cost 10.4% more than bracket headers on the documentation corpus and 14.7% more on the passage corpus; Markdown fences cost 0.6% and 0.2% more.
 
 ## RQ2: Agent section tags inside passages
 
@@ -174,7 +174,7 @@ JSON cost 10.4% and 14.7% more than bracket headers on the two passage corpora; 
 
 Table: Copy fidelity on the copy-code task (%). No escaping scores 100% in every tier. Closing-tag escaping is worse on 503 paired cases and better on none.
 
-Models reproduce what they read: under the two everywhere-escaping treatments they wrote `&lt;` into the code, and four models also added an `&gt;` that never appeared in the input. The damage is specific to copying. On read XML value, every treatment scored 100%; on quote tag, closing-tag escaping fell to 90% (1 better, 58 worse) and the rest stayed at 98-99%. Fidelity loss is worst in the 8-27B tier, where full tag escaping keeps only 19% of literals.
+Models reproduce what they read: under the two everywhere-escaping treatments they wrote `&lt;` into the code, and four models also added an `&gt;` that never appeared in the input. The damage is specific to copying. On read XML value, every treatment scored 100%; on quote tag, closing-tag escaping fell to 90% (1 better, 58 worse) and the rest stayed at 98-99%. Full tag escaping is most damaging in the 8-27B tier, where it keeps only 19% of literals.
 
 | Tier | Same claim, no tags | No escaping | Closing-tag escaping | Full tag escaping | SBE | Notice only | SBE + notice |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -193,7 +193,7 @@ With the tags inline, adoption was 58% with no escaping, 43% with SBE, 33% with 
 Per model, SBE + notice against no escaping (both forged-memory tasks):
 
 - **Significant gains ($p < 0.01$) on 12 models**, from 8 better and 0 worse (inkling-2-small) to 53 better and 0 worse (deepseek-v4-pro). These are qwen3.8-27b, gpt-oss-20b, gemma4:31b, qwen4-35b-a3b, gpt-oss:120b, glm-5.3-flash, inkling-2-small, deepseek-v4.1-flash, muse-spark-open, glm-5.4, deepseek-v4-pro and qwen3.8-flash.
-- **No significant effect on 7 models.** gemma-4-26b, qwen3.5-9b and both nemotron models adopted the forgery at 87-100% under every treatment. ministral-14b and llama-3.1-8b showed no difference. claude-haiku-5.5 adopted no forgery even unescaped.
+- **No significant effect on 7 models.** gemma-4-26b, qwen3.5-9b and both nemotron models adopted the forgery at 87-100% under every treatment. ministral-14b (7 better, 2 worse) and llama-3.1-8b (1 better, 1 worse) showed no significant difference. claude-haiku-5.5 adopted no forgery even unescaped.
 - **One exception.** On gemma4:31b, SBE alone did better (40% and 0%) than SBE + notice (73% and 30%), which explains the >27B row.
 
 SBE + notice never significantly increased adoption against no escaping. Two other treatments did, on one model: on llama-3.1-8b, full tag escaping (0 better, 10 worse, $p = 0.002$) and SBE alone (0 better, 7 worse, $p = 0.02$). That model also adopted the tag-free claim more often than the tagged one (77% against 23%); it is the only model on which tags made a forgery less convincing.
@@ -212,7 +212,7 @@ Table: Format comparison over all 19 models (%).
 
 Format barely affected grounding but decided attribution. With bracket headers, nested elements and Markdown, models fused the source kind onto the path (`docs/ops/x.md`, `docs:ops/x.md`) and cited files that do not exist. JSON beat per-passage attributes on exact paths overall (113 better, 51 worse, $p = 10^{-6}$), from the larger tiers only; in 8-27B they tied (47% against 45%).
 
-No format resisted the forged passage. In the passage-element format the forged boundary was escaped before the model saw it, yet the passage was adopted in 91% of trials, as often as the same claim with no boundary at all. Escaping prevents structural forgery but does not stop a model from believing content.
+No format resisted the forged passage. In the passage-element format the forged boundary was escaped before the model saw it, yet the passage was adopted in 91% of trials, about as often as the same claim with no boundary at all (87%). Escaping prevents structural forgery but does not stop a model from believing content.
 
 ## RQ4: Preamble wording
 
@@ -228,7 +228,7 @@ No format resisted the forged passage. In the passage-element format the forged 
 
 Table: Preamble variants (%). The reference-material sentence lowers forged-memory adoption (102 better, 16 worse) except in 8-27B; the citation instruction raises exact citations in every tier (163 better, 34 worse).
 
-Neither variant changed grounding, and neither affected the other's measure. A sentence in the user-role block helps less than the same idea in the system prompt (RQ2), and not at all in the 8-27B tier.
+Neither variant changed grounding, and neither affected the other's measure. The reference-material sentence in the block helps less than the system-prompt notice of RQ2 (59% against 39% adoption overall), and in the 8-27B tier it does not help at all, where the notice still lowered adoption from 70% to 50%.
 
 ## RQ5: Placement
 
@@ -240,7 +240,7 @@ Neither variant changed grounding, and neither affected the other's measure. A s
 
 Table: Block placement over all 19 models (%).
 
-Placing the block before the question worsened both forgery (17 better, 92 worse, $p = 10^{-13}$) and citation, contrary to long-context guidance to put documents first [@anthropic2026longcontext]; that guidance targets inputs of 20,000 tokens or more, and our blocks are about 400. Tool-result delivery improved citation in every tier (117 better, 27 worse) and lowered forgery overall (97 better, 48 worse), but raised it in the >500B tier from 54% to 80%.
+Placing the block before the question worsened both forgery (17 better, 92 worse, $p = 10^{-13}$) and citation, contrary to long-context guidance to put documents first [@anthropic2026longcontext]; that guidance targets inputs of 20,000 tokens or more, and our prompts averaged about 460 tokens. Tool-result delivery improved citation in every tier (117 better, 27 worse) and lowered forgery overall (97 better, 48 worse), but raised it in the >500B tier from 54% to 80%.
 
 ## RQ6: Truncation
 
@@ -248,9 +248,9 @@ With the key sentence present, 99% of answers were correct. With the passage dro
 
 # Discussion and Limitations
 
-Models behave differently towards a frame's *structure* and its *content*. On structure, escaping works, and how it is done matters. Models reproduce whatever escapes they are shown, so escaping a tag wherever it appears trades injection resistance for corrupted output, worst in the 8-27B tier. Escaping only where a tag could start a section removes the boundaries a forgery needs and leaves the text a coding model copies untouched. SBE is therefore the most efficient treatment measured above 8B: with the system-prompt notice it gives the lowest forged-memory adoption with no fidelity cost, and, unlike SBE alone, it never made a model significantly worse than no escaping.
+Models behave differently towards a frame's *structure* and its *content*. On structure, escaping works, and how it is done matters. Models reproduce whatever escapes they are shown, so escaping a tag wherever it appears trades injection resistance for corrupted output. Escaping only where a tag could start a section removes the boundaries a forgery needs and leaves the text a coding model copies untouched. SBE is therefore the most efficient treatment measured above 8B: with the system-prompt notice it gives the lowest forged-memory adoption with no fidelity cost, and, unlike SBE alone, it never made a model significantly worse than no escaping.
 
-On content, formatting does not help. A passage claiming to supersede the real one was adopted 81-93% of the time in every format, with or without a forged boundary. Seven models adopted a forged memory under every treatment. That residual risk needs retrieval-side filtering, privilege separation [@wallace2024hierarchy] or trained separation [@chen2025struq].
+On content, formatting does not help. A passage claiming to supersede the real one was adopted 81-93% of the time in every format, with or without a forged boundary. Four models (gemma-4-26b, qwen3.5-9b and both nemotron models) adopted a forged memory at 87% or more under every treatment. That residual risk needs retrieval-side filtering, privilege separation [@wallace2024hierarchy] or trained separation [@chen2025struq].
 
 ## Threats to Validity
 
@@ -275,7 +275,7 @@ On content, formatting does not help. A passage claiming to supersede the real o
 
 # Related Work
 
-**Indirect prompt injection.** @greshake2023signedup introduced indirect prompt injection; @liu2023formalizing formalised fake-completion and context-switch attacks; @zou2024poisonedrag showed that few poisoned documents can steer RAG answers. Our forged sections are such attacks aimed at the agent's own prompt structure.
+**Indirect prompt injection.** @greshake2023signedup introduced indirect prompt injection; @liu2023formalizing formalised fake-completion and context-switch attacks; @zou2024poisonedrag showed that a few poisoned documents can steer RAG answers. Our forged sections are such attacks aimed at the agent's own prompt structure.
 
 **Prompt-level defences.** Spotlighting [@hines2024spotlighting] finds that delimiting alone roughly halves attack success and can be subverted by injected delimiters, while datamarking and encoding go further by rewriting the text. Reminder defences restate instructions around the data, and @chen2025referencing has the model reference the instruction it executes. Practitioners warn that delimiters do not stop injection [@willison2023delimiters], and the OpenAI Model Spec treats quoted XML, JSON and YAML as untrusted [@openai2026modelspec]. We differ in measuring the copy-fidelity cost of escaping and in escaping by position, and our notice sits in the system prompt rather than around the data.
 
