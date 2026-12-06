@@ -141,7 +141,7 @@ footer.site a { color: inherit; }
 
 /* Listings: each paper is a card, the page colour moved toward the text colour (lighter in dark themes, darker in light); abstracts cut to 4 lines. The tints are the strongest that keep every theme's muted text at 4.5:1. */
 .papers { --card-tint: calc(7% * (1 - var(--dark)) + 4% * var(--dark)); list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
-.papers li { padding: 1.4rem 1.6rem; border-radius: 6px; background: color-mix(in srgb, var(--bg), var(--text) var(--card-tint)); }
+.papers li { padding: 1.4rem 1.6rem; border-radius: 6px; background: color-mix(in srgb, var(--bg), var(--text) var(--card-tint)); border: 1px solid color-mix(in srgb, var(--bg), var(--text) calc(var(--card-tint) * 2)); }
 .papers li > a { font-weight: 700; font-size: 1.15em; line-height: 1.3; text-decoration: none; color: var(--text); }
 .papers li > a:hover { color: var(--link); }
 .papers-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0; margin: 0.45rem 0 0.7rem; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.02em; }
