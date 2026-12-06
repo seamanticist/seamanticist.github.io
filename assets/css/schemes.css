@@ -33,11 +33,11 @@
 [data-swatch="{{ .id }}"] {{ "{" }}{{ range $i, $c := .swatch }} --sw{{ $i }}: {{ $c }};{{ end }} --bg: {{ .bg }}; --text: {{ .text }}; }
 {{- end }}
 
-{{- /* Without JavaScript, follow the system with the Flexoki pair. */}}
+{{- /* Without JavaScript, follow the system: Flexoki Light or Monokai Pro, as the "System" theme does. */}}
 {{- with index (where hugo.Data.themes "id" "flexoki-light") 0 }}
 :root:not([data-theme]) { color-scheme: light; --dark: 0; --bg: {{ .bg }}; --surface: {{ .surface }}; --border: {{ .border }}; --text: {{ .text }}; --muted: {{ .muted }}; --link: {{ .link }}; }
 {{- end }}
-{{- with index (where hugo.Data.themes "id" "flexoki-dark") 0 }}
+{{- with index (where hugo.Data.themes "id" "monokai-pro") 0 }}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) { color-scheme: dark; --dark: 1; --bg: {{ .bg }}; --surface: {{ .surface }}; --border: {{ .border }}; --text: {{ .text }}; --muted: {{ .muted }}; --link: {{ .link }}; }
 }

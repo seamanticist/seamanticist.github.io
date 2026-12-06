@@ -7,8 +7,12 @@
       {{- with .Date }}<time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2 January 2006" }}</time>{{ end }}
       {{- if os.FileExists $pagesFile }}<span>{{ os.ReadFile $pagesFile | strings.TrimSpace }} pages</span>{{ end }}
       <span>{{ .ReadingTime }} min read</span>
-      {{- range .GetTerms "tags" }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
     </p>
+    {{- with .GetTerms "tags" }}
+    <p class="papers-tags">
+      {{- range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    </p>
+    {{- end }}
     {{ with .Params.abstract }}<div class="papers-abstract">{{ $p.RenderString (dict "display" "block") . }}</div>{{ end }}
   </li>
   {{ end }}

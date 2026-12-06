@@ -1,5 +1,9 @@
-# Web fonts, served from static/fonts/<id>/ (Fontsource builds, OFL 1.1). The first entry is the default and matches the PDF.
+# Web fonts, served from static/fonts/<id>/ (Fontsource builds, OFL 1.1). The first entry is the default; Libertinus Serif matches the PDF.
 # measure: width in body-text ems of 70 average characters of paper text in this font, so every font gets the same line length.
+- id: atkinson-hyperlegible-next
+  name: Atkinson Hyperlegible Next
+  family: '"Atkinson Hyperlegible Next", sans-serif'
+  measure: 31.0
 - id: libertinus-serif
   name: Libertinus Serif
   family: '"Libertinus Serif", serif'
@@ -16,10 +20,6 @@
   name: Charis SIL
   family: '"Charis SIL", serif'
   measure: 31.2
-- id: atkinson-hyperlegible-next
-  name: Atkinson Hyperlegible Next
-  family: '"Atkinson Hyperlegible Next", sans-serif'
-  measure: 31.0
 - id: inter
   name: Inter
   family: '"Inter", sans-serif'
@@ -32,3 +32,7 @@
   name: Source Sans 3
   family: '"Source Sans 3", sans-serif'
   measure: 28.9
+- id: jetbrains-mono
+  name: JetBrains Mono
+  family: '"JetBrains Mono", monospace'
+  measure: 42.0

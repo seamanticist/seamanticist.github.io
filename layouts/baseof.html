@@ -10,7 +10,7 @@
     (function () {
       var d = document.documentElement, t, x, f;
       try { t = localStorage.getItem("theme"); x = localStorage.getItem("texture"); f = localStorage.getItem("font"); } catch (e) {}
-      if (!t || t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "flexoki-dark" : "flexoki-light";
+      if (!t || t === "system") t = matchMedia("(prefers-color-scheme: dark)").matches ? "monokai-pro" : "flexoki-light";
       d.dataset.theme = t;
       if (x) d.dataset.texture = x;
       if (f) d.dataset.font = f;

@@ -1,6 +1,11 @@
 # Background textures: greyscale SVG noise laid over the theme colour, so the colour stays the theme's.
 # Each filter is normalised to mid grey (mean ~128, sd ~50) so opacities are comparable. The first entry is the default.
 # light/dark: opacity on light and dark themes, chosen so text, muted and link colours keep 4.5:1 on the lightest specks.
+- id: canvas
+  name: Canvas
+  light: 0.05
+  dark: 0.035
+  svg: '<filter id="t" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency="0.35 0.35" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1"/><feComponentTransfer><feFuncR type="linear" slope="2.21" intercept="-0.06"/><feFuncG type="linear" slope="2.21" intercept="-0.06"/><feFuncB type="linear" slope="2.21" intercept="-0.06"/></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#t)"/>'
 - id: grain
   name: Paper grain
   light: 0.06
@@ -26,11 +31,6 @@
   light: 0.08
   dark: 0.04
   svg: '<filter id="t" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" stitchTiles="stitch"/><feColorMatrix values="0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1"/><feComponentTransfer><feFuncR type="linear" slope="3.50" intercept="-1.23"/><feFuncG type="linear" slope="3.50" intercept="-1.23"/><feFuncB type="linear" slope="3.50" intercept="-1.23"/></feComponentTransfer><feComponentTransfer><feFuncR type="discrete" tableValues="0.1 0.55 0.55 0.55 0.55 0.55"/><feFuncG type="discrete" tableValues="0.1 0.55 0.55 0.55 0.55 0.55"/><feFuncB type="discrete" tableValues="0.1 0.55 0.55 0.55 0.55 0.55"/></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#t)"/>'
-- id: canvas
-  name: Canvas
-  light: 0.05
-  dark: 0.035
-  svg: '<filter id="t" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency="0.35 0.35" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1"/><feComponentTransfer><feFuncR type="linear" slope="2.21" intercept="-0.06"/><feFuncG type="linear" slope="2.21" intercept="-0.06"/><feFuncB type="linear" slope="2.21" intercept="-0.06"/></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#t)"/>'
 - id: none
   name: None
   light: 0

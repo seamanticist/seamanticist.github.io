@@ -2,10 +2,10 @@
 <div class="appearance">
   <button type="button" class="pick-button" data-picker="theme" aria-haspopup="listbox" aria-expanded="false" title="Colour theme (t)">theme</button>
   <div class="picker" id="picker-theme" role="listbox" aria-label="Colour theme" hidden>
-    <button type="button" role="option" data-value="system">System <span class="hint">Flexoki, follows your OS</span></button>
+    <button type="button" role="option" data-value="system">System <span class="hint">Monokai Pro or Flexoki Light, follows your OS</span></button>
     {{- range $dark := slice true false }}
     <p class="picker-group">{{ cond $dark "Dark" "Light" }}</p>
-    {{- range where hugo.Data.themes "dark" $dark }}
+    {{- range sort (where hugo.Data.themes "dark" $dark) "name" }}
     <button type="button" role="option" data-value="{{ .id }}"><span class="swatch" data-swatch="{{ .id }}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>{{ .name }}</button>
     {{- end }}
     {{- end }}
@@ -21,7 +21,7 @@
   <button type="button" class="pick-button" data-picker="font" aria-haspopup="listbox" aria-expanded="false" title="Font (f)">font</button>
   <div class="picker" id="picker-font" role="listbox" aria-label="Font" hidden>
     {{- range $i, $f := hugo.Data.fonts }}
-    <button type="button" role="option" data-value="{{ $f.id }}" style="font-family: {{ $f.family | safeCSS }}">{{ $f.name }}{{ if eq $i 0 }} <span class="hint">as in the PDF</span>{{ end }}</button>
+    <button type="button" role="option" data-value="{{ $f.id }}" style="font-family: {{ $f.family | safeCSS }}">{{ $f.name }}{{ if eq $i 0 }} <span class="hint">default</span>{{ end }}{{ if eq $f.id "libertinus-serif" }} <span class="hint">as in the PDF</span>{{ end }}</button>
     {{- end }}
   </div>
 </div>

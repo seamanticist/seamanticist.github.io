@@ -13,7 +13,7 @@
   }
 
   function apply(kind, value) {
-    if (kind === "theme") root.dataset.theme = value === "system" ? (dark.matches ? "flexoki-dark" : "flexoki-light") : value;
+    if (kind === "theme") root.dataset.theme = value === "system" ? (dark.matches ? "monokai-pro" : "flexoki-light") : value;
     else root.dataset[kind] = value;
   }
 
