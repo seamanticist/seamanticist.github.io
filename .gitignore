@@ -2,5 +2,5 @@
 /.pdf/
 /resources/_gen/
 /.hugo_build.lock
-/.tmp/
-/.research/
+**/.tmp/
+**/.research/
